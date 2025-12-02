@@ -1,0 +1,100 @@
+/* YouTube Spam Detector Badge Styles */
+
+.yt-spam-badge-container {
+    display: inline-block;
+    margin-left: 12px;
+    vertical-align: middle;
+}
+
+/* Empty container waiting for hover analysis */
+ytd-comment-renderer:hover .yt-spam-badge-container:empty::before {
+    content: '⏳';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    background-color: #e8e8e8;
+    color: #666;
+    white-space: nowrap;
+}
+
+.yt-spam-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: default;
+    user-select: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Spam badge - red pill */
+.yt-spam-badge.spam {
+    background-color: #ff4444;
+    color: white;
+}
+
+.yt-spam-badge.spam:hover {
+    background-color: #dd0000;
+    box-shadow: 0 2px 6px rgba(255, 0, 0, 0.3);
+}
+
+/* Not spam badge - green pill */
+.yt-spam-badge.not-spam {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.yt-spam-badge.not-spam:hover {
+    background-color: #27ae60;
+    box-shadow: 0 2px 6px rgba(46, 204, 113, 0.3);
+}
+
+/* Loading state */
+.yt-spam-badge.loading {
+    background-color: #ffc107;
+    color: #333;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Error state */
+.yt-spam-badge.error {
+    background-color: #999;
+    color: white;
+    cursor: help;
+}
+
+.yt-spam-badge.error:hover {
+    background-color: #666;
+}
+
+/* Responsive - hide on very small screens */
+@media (max-width: 480px) {
+    .yt-spam-badge {
+        padding: 4px 10px;
+        font-size: 12px;
+    }
+
+    .yt-spam-badge-container {
+        margin-left: 8px;
+    }
+}
